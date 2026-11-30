@@ -46,17 +46,8 @@
   @media (max-width: 640px) {
     main { margin: 0; border-radius: 0; padding: 32px 20px 48px; }
   }
-  header h1 {
-    font-size: 26px;
-    line-height: 1.4;
-    margin: 0 0 8px;
-  }
-  header .subtitle-en {
-    font-size: 17px;
-    color: var(--muted);
-    margin: 0 0 16px;
-    font-weight: 600;
-  }
+  header h1 { font-size: 26px; line-height: 1.4; margin: 0 0 8px; }
+  header .subtitle-en { font-size: 17px; color: var(--muted); margin: 0 0 16px; font-weight: 600; }
   .date-chip {
     display: inline-block;
     font-size: 13px;
@@ -74,22 +65,27 @@
     font-size: 15px;
   }
   nav.lang-switch a { color: var(--accent); text-decoration: none; font-weight: 600; }
-  section h2 {
-    font-size: 20px;
-    margin: 40px 0 12px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--border);
-  }
-  section > p, section > ul { margin: 12px 0; }
-  ul { padding-left: 22px; }
+  section h2 { font-size: 20px; margin: 40px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  section h3 { font-size: 17px; margin: 28px 0 10px; color: var(--text); }
+  section > p, section > ul, section > ol { margin: 12px 0; }
+  ul, ol { padding-left: 22px; }
   li { margin: 8px 0; }
   strong { font-weight: 700; }
   a { color: var(--accent); }
-  .lang-divider {
-    border: none;
-    border-top: 2px solid var(--border);
-    margin: 56px 0 0;
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 15px;
   }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: var(--bg); font-weight: 600; }
+  .lang-divider { border: none; border-top: 2px solid var(--border); margin: 56px 0 0; }
   footer {
     margin-top: 48px;
     padding-top: 20px;
@@ -106,7 +102,7 @@
   <header>
     <h1>对词 · 声控提词器 隐私政策</h1>
     <p class="subtitle-en">DuiCi · Voice Prompter Privacy Policy</p>
-    <span class="date-chip">更新日期 / Last updated:2026 年 10 月 30 日 · October 30, 2026</span>
+    <span class="date-chip">更新日期 / Last updated:2026 年 11 月 30 日 · November 30, 2026</span>
     <nav class="lang-switch">
       📍 <a href="#zh">中文</a> &nbsp;|&nbsp; <a href="#en">English</a>
     </nav>
@@ -128,7 +124,7 @@
       <li>本应用在提词时使用麦克风,以便跟随你的语速滚动文字。</li>
       <li>语音识别通过 Apple 系统提供的端侧语音识别(SpeechAnalyzer)<strong>在你的设备本地完成</strong>,音频不会发送到任何服务器。</li>
       <li>本应用<strong>不录音、不保存音频</strong>,识别出的文字只在内存中临时使用,不写入存储。</li>
-      <li>首次使用某种语言时,系统可能会从 Apple 下载语音识别模型,该过程由 iOS 系统完成。</li>
+      <li>本应用支持中文和英文的语音识别。如果设备上还没有对应的语音识别模型,首次使用时系统会从 Apple 下载,该过程由 iOS 系统完成。</li>
     </ul>
 
     <h2>3. 保存在你设备上的数据</h2>
@@ -148,12 +144,31 @@
       <li>首次开启时,系统会请求“本地网络”权限,你可以随时在系统设置中关闭。</li>
     </ul>
 
-    <h2>5. 权限</h2>
-    <p>本应用仅使用以下系统权限,且只用于本政策所述的功能:</p>
+    <h3>4.1 OMT 输出(可选功能)</h3>
     <ul>
-      <li><strong>麦克风</strong>:用于语音跟读提词(见第 2 节);</li>
-      <li><strong>本地网络</strong>:用于可选的显示端功能(见第 4 节)。</li>
+      <li>只有当你在“设置 › OMT 输出”中主动开启时,本应用才会在你的局域网内发布一路 OMT 视频源,让同一网络中的 OMT 接收端(如 OBS、vMix)看到提词字幕。</li>
+      <li>开启后,提词字幕(包括文稿文字)会以视频画面的形式通过局域网发给连上来的接收端,<strong>不经过任何服务器</strong>,也不会发送麦克风音频。关闭功能后即停止发送。</li>
+      <li>画面通过局域网明文传输,请只在你信任的网络中使用。</li>
     </ul>
+
+    <h2>5. 权限</h2>
+    <table>
+      <thead>
+        <tr><th>权限</th><th>用途</th><th>是否必需</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>麦克风</td>
+          <td>跟随语速自动滚动、语音指令</td>
+          <td>自动跟随功能需要;定速滚动和手动翻页不需要</td>
+        </tr>
+        <tr>
+          <td>本地网络</td>
+          <td>局域网显示端、OMT 输出</td>
+          <td>仅在开启其中之一时需要</td>
+        </tr>
+      </tbody>
+    </table>
     <p>你可以随时在 iOS“设置”中关闭上述权限。</p>
 
     <h2>6. 儿童隐私</h2>
@@ -170,7 +185,7 @@
 
   <!-- ============ English ============ -->
   <section id="en" lang="en">
-    <p>DuiCi · Voice Prompter ("the App") respects and protects your privacy. The App requires no account and collects no personal information.</p>
+    <p>DuiCi · Voice Prompter ("the App") respects your privacy. The App requires no account and collects no personal information.</p>
 
     <h2>1. Information we don't collect</h2>
     <ul>
@@ -184,7 +199,7 @@
       <li>The App uses the microphone while prompting so the text can follow your speaking pace.</li>
       <li>Speech is recognized <strong>locally on your device</strong> by Apple's on-device speech recognition (SpeechAnalyzer). Audio is never sent to any server.</li>
       <li>The App <strong>does not record or save audio</strong>. Recognized text is used temporarily in memory and is never written to storage.</li>
-      <li>The first time you use a language, iOS may download a speech model from Apple. This is handled by the system.</li>
+      <li>The App supports speech recognition in Chinese and English. If your device doesn't have the matching speech model yet, iOS downloads it from Apple on first use. This is handled by the system.</li>
     </ul>
 
     <h2>3. Data stored on your device</h2>
@@ -204,12 +219,31 @@
       <li>iOS asks for Local Network permission the first time; you can turn it off in Settings at any time.</li>
     </ul>
 
-    <h2>5. Permissions</h2>
-    <p>The App uses only the following system permissions, solely for the features described in this policy:</p>
+    <h3>4.1 OMT Output (optional)</h3>
     <ul>
-      <li><strong>Microphone</strong>: for voice-follow prompting (Section 2);</li>
-      <li><strong>Local Network</strong>: for the optional display feature (Section 4).</li>
+      <li>Only when you turn it on in Settings › OMT Output does the App publish an OMT video source on your local network, so OMT receivers (such as OBS and vMix) on the same network can show the prompter text.</li>
+      <li>While on, the prompter text (including script text) is sent as video frames over your local network to receivers that connect, <strong>never through a server</strong>. Microphone audio is not sent. Turning the feature off stops sending.</li>
+      <li>The video is sent unencrypted over your local network. Use it only on networks you trust.</li>
     </ul>
+
+    <h2>5. Permissions</h2>
+    <table>
+      <thead>
+        <tr><th>Permission</th><th>Purpose</th><th>Required</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Microphone</td>
+          <td>Auto follow and voice commands</td>
+          <td>Needed for auto follow; not needed for fixed-speed or manual scrolling</td>
+        </tr>
+        <tr>
+          <td>Local Network</td>
+          <td>Local network display, OMT Output</td>
+          <td>Only when one of them is on</td>
+        </tr>
+      </tbody>
+    </table>
     <p>You can turn these off in iOS Settings at any time.</p>
 
     <h2>6. Children's privacy</h2>
