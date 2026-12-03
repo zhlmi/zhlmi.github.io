@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="OMT Camera Support — quick start, troubleshooting and contact for the OMT network camera app.">
+<title>OMT Camera Support | 技术支持</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f5f5f7;
+    --card: #ffffff;
+    --text: #1d1d1f;
+    --muted: #6e6e73;
+    --accent: #0a84ff;
+    --border: #e5e5ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000;
+      --card: #1c1c1e;
+      --text: #f2f2f7;
+      --muted: #98989d;
+      --accent: #0a84ff;
+      --border: #38383a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  main {
+    max-width: 780px;
+    margin: 24px auto;
+    background: var(--card);
+    padding: 48px 44px 64px;
+    border-radius: 12px;
+  }
+  @media (max-width: 640px) {
+    main { margin: 0; border-radius: 0; padding: 32px 20px 48px; }
+  }
+  header h1 { font-size: 26px; line-height: 1.4; margin: 0 0 8px; }
+  header .subtitle-en { font-size: 17px; color: var(--muted); margin: 0 0 16px; font-weight: 600; }
+  nav.lang-switch {
+    margin: 28px 0 0;
+    padding: 12px 16px;
+    background: var(--bg);
+    border-radius: 8px;
+    font-size: 15px;
+  }
+  nav.lang-switch a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  section h2 { font-size: 20px; margin: 40px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  section h3 { font-size: 17px; margin: 32px 0 10px; }
+  section > p, section > ul, section > ol { margin: 12px 0; }
+  ul, ol { padding-left: 22px; }
+  li { margin: 8px 0; }
+  strong { font-weight: 700; }
+  a { color: var(--accent); }
+  .faq { margin: 22px 0; }
+  .faq .q { font-weight: 600; margin: 0 0 6px; }
+  .faq ul { margin: 0; }
+  .lang-divider { border: none; border-top: 2px solid var(--border); margin: 56px 0 0; }
+  footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header>
+    <h1>OMT Camera Support</h1>
+    <p class="subtitle-en">OMT Camera 技术支持</p>
+    <nav class="lang-switch">
+      📍 <a href="#en">English</a> &nbsp;|&nbsp; <a href="#zh">中文</a> &nbsp;|&nbsp; <a href="omt-camera.html">Privacy Policy / 隐私政策</a>
+    </nav>
+  </header>
+
+  <!-- ============ English ============ -->
+  <section id="en" lang="en">
+    <p>OMT Camera turns an iPhone or iPad into a network camera for receivers that support Open Media Transport (OMT), such as OBS Studio with the OMT plugin and vMix.</p>
+
+    <h3>Contact</h3>
+    <p>Email: <a href="mailto:807580837@qq.com"><strong>807580837@qq.com</strong></a></p>
+    <p>When you write, please include your device model, the iOS or iPadOS version, the receiver software and its version, and what happened. A screenshot of the screen helps. The app version is in Settings › Privacy &amp; About.</p>
+
+    <h3>Quick start</h3>
+    <ol>
+      <li>Connect the phone and the computer to the same network.</li>
+      <li>Tap the OMT button in the app. The first time, allow Camera, Microphone and Local Network.</li>
+      <li>In OBS Studio 31 or later with the OMT plugin: Sources › + › OMT Source, then choose the camera from the list. In vMix 29 or later: Add Input › OMT.</li>
+      <li>With several cameras, give each one its own name in Settings › Source name.</li>
+    </ol>
+    <p>No receiver at hand? Turn on Settings › Test pattern. The app streams colour bars with a 1 kHz tone, so you can check the link without a camera.</p>
+
+    <h3>Troubleshooting</h3>
+
+    <div class="faq">
+      <p class="q">The receiver does not list my camera.</p>
+      <ul>
+        <li>Both devices must be on the same network and subnet. Guest Wi-Fi and routers with "AP isolation" block discovery.</li>
+        <li>On iPhone or iPad: Settings › Privacy &amp; Security › Local Network › OMT Camera must be on.</li>
+        <li>On Windows: set the network type to Private, and allow OBS through the firewall for private networks. Discovery needs inbound UDP port 5353.</li>
+        <li>The OBS plugin finds sources only through network discovery. You cannot type an IP address.</li>
+        <li>From the computer, try pinging the Device IP shown in the app's Settings › Network.</li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <p class="q">The picture stutters, or the frame rate is below the setting.</p>
+      <ul>
+        <li>The status bar shows the bitrate, frame rate and dropped frames. Dropped frames mean the network cannot keep up.</li>
+        <li>Use a 5 GHz Wi-Fi network close to the router, or a wired connection. Lower the resolution, the frame rate or the bitrate.</li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <p class="q">I see white sparkles or noise.</p>
+      <ul>
+        <li>The bitrate is too low for the format. Choose a higher bitrate, or Auto, in the top bar (BITRATE).</li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <p class="q">The device gets hot.</p>
+      <ul>
+        <li>Lower the resolution or frame rate, take the device out of direct sun, and keep it away from heat. The app shows a warning when the system reports a critical temperature.</li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <p class="q">There is no sound.</p>
+      <ul>
+        <li>Allow the microphone in Settings › Privacy &amp; Security › Microphone › OMT Camera.</li>
+        <li>Check that the microphone button on the main screen is not muted, and that the receiver is not muting the source.</li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <p class="q">The picture is mirrored or turned the wrong way.</p>
+      <ul>
+        <li>Settings › Orientation locks the stream to landscape or portrait. FLIP in the top bar mirrors the picture horizontally or vertically. The front camera is not mirrored by default.</li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <p class="q">My camera shows another name, with an orange notice.</p>
+      <ul>
+        <li>Another source on the network has the same name. Give each device its own name in Settings › Source name.</li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <p class="q">Tally does not show.</p>
+      <ul>
+        <li>Tally comes from the receiver. Some versions of the OBS OMT plugin do not send it yet. vMix does.</li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <p class="q">The camera stops when I switch apps or get a call.</p>
+      <ul>
+        <li>iOS pauses the camera when another app uses it or when OMT Camera is in the background. Keep the app on the screen while you stream. The screen stays awake while the app is open.</li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <p class="q">A switcher is controlling my camera.</p>
+      <ul>
+        <li>This happens only if you turned on Settings › Allow switcher control. The screen shows "Switcher control" while it is active. Tap "Take back", or change the setting yourself on the camera.</li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <p class="q">I do not see 4K 60 fps.</p>
+      <ul>
+        <li>Only formats that the selected lens supports are listed, and 4K 60 needs a device that supports it. Other lenses and the front camera can have fewer formats.</li>
+      </ul>
+    </div>
+
+    <h3>Privacy and licences</h3>
+    <p>OMT Camera collects no personal data. See Settings › Privacy &amp; About for the privacy policy and the open-source licences.</p>
+    <p>OMT Camera is an independent app. It is not affiliated with or endorsed by the Open Media Transport project.</p>
+  </section>
+
+  <hr class="lang-divider">
+
+  <!-- ============ 中文 ============ -->
+  <section id="zh" lang="zh-CN">
+    <p>OMT Camera 把 iPhone 或 iPad 变成网络摄像机，供支持 Open Media Transport(OMT)的接收端使用，例如装了 OMT 插件的 OBS Studio 和 vMix。</p>
+
+    <h3>联系我们</h3>
+    <p>邮箱:<a href="mailto:807580837@qq.com"><strong>807580837@qq.com</strong></a></p>
+    <p>来信时请附上设备型号、iOS 或 iPadOS 版本、接收端软件及版本，以及发生了什么。附一张屏幕截图更好。App 版本号在“设置 › 隐私与关于”里。</p>
+
+    <h3>快速开始</h3>
+    <ol>
+      <li>手机和电脑连到同一个网络。</li>
+      <li>点按 App 里的 OMT 按钮。第一次使用时请允许相机、麦克风和“本地网络”。</li>
+      <li>OBS Studio 31 或更高版本(装好 OMT 插件):来源 › + › OMT Source，在列表里选这台相机。vMix 29 或更高版本:添加输入 › OMT。</li>
+      <li>有多台相机时，请在“设置 › 源名称”里给每台起不同的名字。</li>
+    </ol>
+    <p>手边没有接收端?打开“设置 › 测试彩条”，App 会推送彩条和 1 kHz 测试音，不用相机也能检查链路。</p>
+
+    <h3>常见问题</h3>
+
+    <div class="faq">
+      <p class="q">接收端列表里找不到我的相机。</p>
+      <ul>
+        <li>两台设备必须在同一个网络、同一网段。访客 Wi-Fi 和开了“AP 隔离”的路由器会挡住发现。</li>
+        <li>iPhone 或 iPad:“设置 › 隐私与安全性 › 本地网络 › OMT Camera”必须是打开的。</li>
+        <li>Windows:把网络类型设为“专用网络”，并在防火墙里允许 OBS 访问专用网络。发现功能需要放行入站 UDP 5353 端口。</li>
+        <li>OBS 插件只能通过网络发现找到源，不能手动输入 IP 地址。</li>
+        <li>在电脑上 ping 一下 App“设置 › 网络”里显示的本机 IP，看是否能通。</li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <p class="q">画面卡顿，或者帧率低于设置值。</p>
+      <ul>
+        <li>状态栏会显示码率、帧率和丢帧。出现丢帧说明网络跟不上。</li>
+        <li>用靠近路由器的 5 GHz Wi-Fi，或者改用有线连接；降低分辨率、帧率或码率。</li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <p class="q">画面里有白色闪点或噪点。</p>
+      <ul>
+        <li>对这个格式来说码率太低。在顶部参数条的“码率”里选更高的码率，或者选 AUTO。</li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <p class="q">设备发烫。</p>
+      <ul>
+        <li>降低分辨率或帧率，避免阳光直晒，远离热源。系统报告温度严重过高时，App 会显示警告。</li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <p class="q">没有声音。</p>
+      <ul>
+        <li>在“设置 › 隐私与安全性 › 麦克风 › OMT Camera”里允许麦克风。</li>
+        <li>检查主界面的麦克风按钮没有被静音，接收端也没有把这个源静音。</li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <p class="q">画面是镜像的，或者方向不对。</p>
+      <ul>
+        <li>“设置 › 方向”可以把推流锁定为横屏或竖屏。顶部参数条里的“镜像”可以水平或垂直翻转画面。前置摄像头默认不镜像。</li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <p class="q">我的相机名字变了，还有橙色提示。</p>
+      <ul>
+        <li>网络里已有同名的源。请在“设置 › 源名称”里给每台设备起不同的名字。</li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <p class="q">看不到 tally。</p>
+      <ul>
+        <li>Tally 由接收端发出。有些版本的 OBS OMT 插件还不发送 tally，vMix 会发送。</li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <p class="q">切换 App 或来电时相机停了。</p>
+      <ul>
+        <li>其他 App 使用相机，或者 OMT Camera 在后台时，iOS 会暂停相机。推流时请让 App 保持在屏幕上。App 打开时屏幕不会自动休眠。</li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <p class="q">有导播软件在控制我的相机。</p>
+      <ul>
+        <li>只有你在“设置 › 允许导播控制”里打开了开关才会这样。被控制时屏幕上会显示“导播控制中”。点“收回控制”，或者直接在相机上自己调整即可。</li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <p class="q">我看不到 4K 60 帧。</p>
+      <ul>
+        <li>只会列出当前镜头支持的格式，4K 60 帧需要设备支持。其他镜头和前置摄像头可用的格式可能更少。</li>
+      </ul>
+    </div>
+
+    <h3>隐私与许可</h3>
+    <p>OMT Camera 不收集任何个人数据。隐私政策和开源许可在“设置 › 隐私与关于”里。</p>
+    <p>OMT Camera 是独立开发的 App，与 Open Media Transport 项目没有隶属关系，也未获其认可。</p>
+  </section>
+
+  <footer>OMT Camera</footer>
+
+</main>
+</body>
+</html>
